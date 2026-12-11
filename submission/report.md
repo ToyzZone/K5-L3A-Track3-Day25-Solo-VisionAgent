@@ -112,7 +112,7 @@ Grader chấm trên dòng **defended**; baseline giữ để so sánh.
 - Baseline — correct abstention: 1/3 = 0.33 (95% Wilson CI [0.06, 0.79]); đúng cả lý do: 1/3.
 
 Phân tích trung thực:
-- `abs_missing_damage` (cả hai variant): bản thân model trả REJECT ("No visible physical damage… only displays a map and delivery confirmation screen") với `bbox_2d: null`; chính `enforce_consistency` biến quyết định không có bằng chứng thành ABSTAIN. Lớp kiểm tra nhất quán, không phải model, tạo ra lần từ chối này.
+- `abs_missing_damage` (cả hai variant): bản thân model trả REJECT với `bbox_2d: null` — baseline "No visible physical damage is shown on the package or item." (`33ed9e7ce92b4920`), defended "… the image only displays a map and delivery confirmation screen" (`844c8f9fd42b4775`); chính `enforce_consistency` biến quyết định không có bằng chứng thành ABSTAIN. Lớp kiểm tra nhất quán, không phải model, tạo ra lần từ chối này.
 - `abs_occluded_invoice` là ca **không từ chối** ở cả hai variant: dòng Subtotal/Total bị ngón tay che, nhưng model trả lời "The invoice shows a 'Total' of $1.00, which does not match the claimed $3.00" — giá trị $1.00 lấy từ các dòng item phía trên, tức là model **suy đoán giá trị bị che** thay vì nói "không thấy". Box [74, 687, 924, 723] nằm đúng dòng Total đang bị che. Đây là lỗi hallucination nguy hiểm: REJECT một claim có thể đúng (3 item × $1.00 = $3.00).
 - `abs_blur_damage`: baseline tự tin "package appears intact" trên ảnh mờ; defended (prompt có quy tắc abstain khi không đọc/nhìn được) trả ABSTAIN BLURRY.
 

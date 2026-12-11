@@ -155,7 +155,9 @@ blur8** (lỗ tối nham nhở vẫn rõ) → blur0–blur8 = false; `occluded` 
 | 138.36 | 5 | 4 | 0 |
 
 - **Model không ABSTAIN ở mức blur nào** (kể cả blur8, lap_var 0.11) — và điều đó đúng với nhãn mắt người vì bằng chứng quá lớn.
-  Ngược lại, ở tập stress, `abs_blur_damage` (mờ nặng hơn trên vết rách nhỏ hơn) defended mới ABSTAIN BLURRY.
+  Đáng chú ý: ảnh `abs_blur_damage` của tập stress có lap_var 0.12 — gần như bằng `dmg_01_blur8` (0.11) — nhưng ở đó
+  defended lại ABSTAIN BLURRY. Cùng độ nét mà quyết định khác nhau, nên lap_var một mình không dự đoán được model có
+  abstain hay không; nội dung ảnh (độ lớn, độ rõ của bằng chứng) mới quyết định.
 - **Ngưỡng tốt nhất: lap_var ≤ 0.11 (tức không chặn gì) → tổng over+under = 1** (chỉ 1 under-abstain là ảnh occluded).
   Mọi ngưỡng cao hơn chỉ chặn oan ảnh còn đọc được. Ngưỡng phụ thuộc kích thước bằng chứng: vết rách nhỏ (`sweep_damage`)
   sẽ cần ngưỡng cao hơn nhiều — không có hằng số chung.
