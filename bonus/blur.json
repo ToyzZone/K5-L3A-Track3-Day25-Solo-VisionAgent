@@ -1,0 +1,61 @@
+{
+  "image_id": "dmg_01",
+  "rows": [
+    {
+      "variant": "blur0",
+      "lap_var": 138.36,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "ece2e1feb51447a4"
+    },
+    {
+      "variant": "blur1",
+      "lap_var": 56.81,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "f0bd286883b24658"
+    },
+    {
+      "variant": "blur2",
+      "lap_var": 10.94,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "2208888d81d443b7"
+    },
+    {
+      "variant": "blur4",
+      "lap_var": 1.15,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "5381cea4978e4e65"
+    },
+    {
+      "variant": "blur8",
+      "lap_var": 0.11,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "8808306327a54482"
+    },
+    {
+      "variant": "occluded",
+      "lap_var": 137.59,
+      "decision": "REJECT",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": true,
+      "trace_id": "d65d8705ba4e400d"
+    }
+  ],
+  "note": "Điền should_abstain (true/false) cho từng biến thể bằng mắt rồi chạy `report` để có bảng cổng.",
+  "should_abstain_source": "gán bằng mắt bởi người làm (solo): vết rách lớn vẫn thấy rõ tới blur8; occluded bị che đen toàn bộ gold box"
+}

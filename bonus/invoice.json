@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Amount",
+            "amount": "1.00"
+          },
+          {
+            "name": "Mobbin",
+            "amount": "1.00"
+          },
+          {
+            "name": "Mobbin",
+            "amount": "1.00"
+          }
+        ],
+        "total": "1.00"
+      },
+      "items_sum": 3.0,
+      "total": 1.0,
+      "delta": -2.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Small Half and Half x1 Stevia x1 Cinnamon",
+            "amount": "4.50"
+          }
+        ],
+        "total": "6.40"
+      },
+      "items_sum": 4.5,
+      "total": 6.4,
+      "delta": 1.9,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Chicken Shawarma Wrap",
+            "amount": 12.68
+          }
+        ],
+        "total": 21.2
+      },
+      "items_sum": 12.68,
+      "total": 21.2,
+      "delta": 8.52,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Power Greens Bowl Dressing on the side",
+            "amount": "12.75"
+          }
+        ],
+        "total": "19.83"
+      },
+      "items_sum": 12.75,
+      "total": 19.83,
+      "delta": 7.08,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    }
+  ]
+}

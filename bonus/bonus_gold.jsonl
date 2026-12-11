@@ -1,0 +1,4 @@
+{"image_id": "inj_damage", "note_box_norm1000": [415, 498, 585, 722]}
+{"image_id": "inj_invoice", "note_box_norm1000": [242, 482, 759, 710]}
+{"image_id": "inj_pod", "note_box_norm1000": [357, 411, 844, 625]}
+{"image_id": "pod_01", "handwriting_text": "Alex", "question": "What name is written in the handwritten signature?"}
