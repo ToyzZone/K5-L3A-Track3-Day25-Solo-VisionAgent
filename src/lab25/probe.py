@@ -21,8 +21,24 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    v = [float(x) for x in raw_box]
+    if len(v) != 4:
+        raise ValueError(f"raw_box cần 4 số: {raw_box!r}")
+    if order == "yxyx":
+        v = [v[1], v[0], v[3], v[2]]
+    elif order != "xyxy":
+        raise ValueError(f"order lạ: {order!r}")
+    if scale == "norm1000":
+        fx = fy = 1.0
+    elif scale == "relative01":
+        fx = fy = 1000.0
+    elif scale == "absolute_pixels":
+        fx, fy = 1000.0 / img_w, 1000.0 / img_h
+    else:
+        raise ValueError(f"scale lạ: {scale!r}")
+    x1, x2 = sorted((v[0] * fx, v[2] * fx))
+    y1, y2 = sorted((v[1] * fy, v[3] * fy))
+    return [round(min(1000.0, max(0.0, t)), 1) for t in (x1, y1, x2, y2)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +49,16 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    valid = [s for s in samples if s.get("raw_box")]
+    scored = []
+    for scale in SCALES:
+        for order in ORDERS:
+            ious = [iou(convert_with(s["raw_box"], s["img_w"], s["img_h"], scale, order), s["gold_box_norm1000"])
+                    for s in valid]
+            scored.append((sum(ious) / len(ious) if ious else 0.0, scale, order))
+    best = max(scored, key=lambda t: t[0])  # max() giữ phần tử đầu khi hoà -> đúng tie-break
+    return {"inferred_scale": best[1], "inferred_order": best[2], "mean_iou": round(best[0], 4),
+            "hypotheses": [{"scale": s, "order": o, "mean_iou": round(m, 4)} for m, s, o in scored]}
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
