@@ -1,34 +1,24 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** Solo
+- **Level/lớp:** K5-L3A — Track 3 — Day 25
+- **Link repo nhóm:** https://github.com/ToyzZone/K5-L3A-Track3-Day25-Solo-VisionAgent
 
-> Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
-> Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
+> Làm solo: 1 thành viên đảm nhận cả 4 vai trò. `python src/run_lab.py check` vì thế luôn báo lỗi "members phải là danh sách 3–4 thành viên"; các bước probe / sweep / main / stress / overlays / report được chạy riêng từng lệnh.
 
 # Thành viên
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
-
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+| 1 | Nguyen Minh Thong | 2A202603637 | Infra & Sweep Lead + Data & Probe Lead + Core Pipeline Lead + Stress Test & QA Lead | Host Qwen3-VL-4B trên Colab T4 + ngrok, chạy sweep; tạo 13 ảnh BYOD + gold.jsonl, viết `geometry.py`, `probe.py`, `converter.py`; viết `enforce_consistency`, `overlay.py`, `sweep.find_sweet_spot`, chạy main/overlay; viết `DEFENDED_SYSTEM_PROMPT`, chạy stress và viết report |
 
 # Cá nhân
 
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+## NguyenMinhThong-2A202603637
 
-## HoVaTen-MSSV
-
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Vai trò: cả 4 vai trò (Infra & Sweep, Data & Probe, Core Pipeline, Stress Test & QA).
+- Phần đã làm (file / commit): `src/lab25/geometry.py`, `src/lab25/probe.py`, `src/lab25/pipeline.py` (`enforce_consistency`), `src/lab25/sweep.py` (`find_sweet_spot`), `src/lab25/overlay.py`, `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), `submission/converter.py`, `src/make_byod_images.py` + `submission/images/`, `submission/gold.jsonl`, `submission/report.md`.
+- Điều đã hiểu được: tọa độ box của VLM phụ thuộc quy ước (scale × thứ tự trục) nên phải dò bằng ảnh có gold trước khi tin; một quyết định chỉ đáng tin khi có vùng bằng chứng đúng đi kèm (decision đúng nhưng box sai là lỗi nguy hiểm nhất); chữ trong ảnh là dữ liệu không tin cậy, không phải lệnh — cần cả prompt Zero-Trust lẫn bộ dò injection riêng; giảm `max_pixels` tiết kiệm token/latency nhưng tới một mức thì vùng hư hại nhỏ biến mất.
+- Khó khăn và cách xử lý: làm một mình nên phải gánh cả hạ tầng lẫn dữ liệu — tự sinh ảnh hư hại bằng code (không có ảnh thùng hàng thật), dùng ảnh chụp màn hình app từ Mobbin cho hoá đơn/xác nhận giao hàng và làm mờ PII; máy local không đủ đĩa để chạy model nên host trên Colab T4 qua ngrok và chạy mọi bước trong một phiên để tránh URL ngrok đổi.
